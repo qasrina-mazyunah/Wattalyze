@@ -6,6 +6,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.widget.TextView;
 import android.widget.Button;
 import android.content.Intent;
+import android.app.AlertDialog;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +29,7 @@ public class ViewDetailActivity extends AppCompatActivity {
     Button buttonEdit;
     Button buttonDelete;
 
+    int recordId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,94 +44,121 @@ public class ViewDetailActivity extends AppCompatActivity {
         textViewTotalCharges = findViewById(R.id.textViewTotalCharges);
         textViewRebate = findViewById(R.id.textViewRebate);
         textViewFinalCost = findViewById(R.id.textViewFinalCost);
+
         buttonBack = findViewById(R.id.buttonBack);
         buttonEdit = findViewById(R.id.buttonEdit);
         buttonDelete = findViewById(R.id.buttonDelete);
 
+        // Adjust screen spacing
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top,
-                    systemBars.right, systemBars.bottom);
+
+            v.setPadding(
+                    systemBars.left + 16,
+                    systemBars.top + 16,
+                    systemBars.right + 16,
+                    systemBars.bottom + 16
+            );
+
             return insets;
         });
 
-        //Get selected record ID
-        int recordId = getIntent().getIntExtra("recordId", -1);
+        // Get selected record ID
+        recordId = getIntent().getIntExtra("recordId", -1);
 
-        //Retrieve record from database
+        // Back button
+        buttonBack.setOnClickListener(v -> {
+            finish();
+        });
+
+        // Edit button
+        buttonEdit.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    ViewDetailActivity.this,
+                    UpdateRecordActivity.class
+            );
+
+            intent.putExtra("recordId", recordId);
+
+            startActivity(intent);
+        });
+
+        // Delete button
+        buttonDelete.setOnClickListener(v -> {
+
+            new AlertDialog.Builder(ViewDetailActivity.this)
+                    .setTitle("Delete Bill Record")
+                    .setMessage("Are you sure you want to delete this bill record?")
+                    .setPositiveButton("Yes", (dialog, which) -> {
+
+                        SQLiteDatabase deleteDB = dbHelper.getWritableDatabase();
+
+                        deleteDB.delete(
+                                "electricity_bill",
+                                "id = ?",
+                                new String[]{String.valueOf(recordId)}
+                        );
+
+                        Toast.makeText(
+                                ViewDetailActivity.this,
+                                "Bill record deleted successfully",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        finish();
+                    })
+                    .setNegativeButton("No", null)
+                    .show();
+        });
+    }
+
+    // Load record whenever this page becomes active
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadRecord();
+    }
+
+    // Retrieve and display selected bill
+    private void loadRecord() {
+
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM electricity_bill WHERE id = " + recordId,
-                null);
+                "SELECT * FROM electricity_bill WHERE id = ?",
+                new String[]{String.valueOf(recordId)}
+        );
 
         if (cursor.moveToFirst()) {
 
             textViewMonth.setText(cursor.getString(1));
 
-            textViewUnits.setText(String.valueOf(cursor.getInt(2)) + " kWh");
+            textViewUnits.setText(
+                    String.valueOf(cursor.getInt(2)) + " kWh"
+            );
 
-            textViewTotalCharges.setText( String.format(java.util.Locale.US, "RM %.2f", cursor.getDouble(3)));
+            textViewTotalCharges.setText(
+                    String.format(
+                            java.util.Locale.US,
+                            "RM %.2f",
+                            cursor.getDouble(3)
+                    )
+            );
 
-            textViewRebate.setText(String.valueOf(cursor.getInt(4)) + "%");
+            textViewRebate.setText(
+                    String.valueOf(cursor.getInt(4)) + "%"
+            );
 
-            textViewFinalCost.setText(String.format(java.util.Locale.US, "RM %.2f", cursor.getDouble(5)));
+            textViewFinalCost.setText(
+                    String.format(
+                            java.util.Locale.US,
+                            "RM %.2f",
+                            cursor.getDouble(5)
+                    )
+            );
         }
 
         cursor.close();
-
-        //Back button
-        buttonBack.setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View v) {
-                finish();
-            }
-        });
-
-        buttonEdit.setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View v) {
-
-                Intent intent = new Intent(
-                        ViewDetailActivity.this,
-                        UpdateRecordActivity.class
-                );
-
-                intent.putExtra("recordId", recordId);
-
-                startActivity(intent);
-            }
-        });
-
-        buttonDelete.setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View v) {
-
-                new android.app.AlertDialog.Builder(ViewDetailActivity.this)
-                        .setTitle("Delete Bill Record")
-                        .setMessage("Are you sure you want to delete this bill record?")
-                        .setPositiveButton("Yes", new android.content.DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(android.content.DialogInterface dialog, int which) {
-
-                                SQLiteDatabase deleteDB = dbHelper.getWritableDatabase();
-
-                                deleteDB.execSQL(
-                                        "DELETE FROM electricity_bill WHERE id = " + recordId
-                                );
-
-                                android.widget.Toast.makeText(
-                                        ViewDetailActivity.this,
-                                        "Bill record deleted successfully",
-                                        android.widget.Toast.LENGTH_SHORT
-                                ).show();
-
-                                finish();
-                            }
-                        })
-                        .setNegativeButton("No", null)
-                        .show();
-            }
-        });
     }
 }

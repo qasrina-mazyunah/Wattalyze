@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,11 +14,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-
 public class HistoryActivity extends AppCompatActivity {
 
     DataHelper dbHelper;
     ListView listViewHistory;
+    Button buttonBack, buttonAddBill;
+
     String[] records;
     int[] recordIds;
 
@@ -28,11 +30,32 @@ public class HistoryActivity extends AppCompatActivity {
         setContentView(R.layout.activity_history);
 
         dbHelper = new DataHelper(this);
+
         listViewHistory = findViewById(R.id.listViewHistory);
+        buttonBack = findViewById(R.id.buttonBack);
+        buttonAddBill = findViewById(R.id.buttonAddBill);
+
+        // Back button: return to the previous screen
+        buttonBack.setOnClickListener(v -> {
+            finish();
+        });
+
+        // Add Bill button: open Calculator page
+        buttonAddBill.setOnClickListener(v -> {
+            Intent intent = new Intent(HistoryActivity.this, MainActivity.class);
+            startActivity(intent);
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+
+            v.setPadding(
+                    systemBars.left + 16,
+                    systemBars.top + 16,
+                    systemBars.right + 16,
+                    systemBars.bottom + 16
+            );
+
             return insets;
         });
     }
@@ -62,7 +85,8 @@ public class HistoryActivity extends AppCompatActivity {
                 String month = cursor.getString(1);
                 double finalCost = cursor.getDouble(5);
 
-                records[i] = month + " - RM " + String.format(java.util.Locale.US, "%.2f", finalCost);
+                records[i] = month + " - RM " +
+                        String.format(java.util.Locale.US, "%.2f", finalCost);
             }
         }
 
@@ -86,7 +110,10 @@ public class HistoryActivity extends AppCompatActivity {
                             int position,
                             long id) {
 
-                        Intent intent = new Intent(HistoryActivity.this, ViewDetailActivity.class);
+                        Intent intent = new Intent(
+                                HistoryActivity.this,
+                                ViewDetailActivity.class
+                        );
 
                         intent.putExtra("recordId", recordIds[position]);
 

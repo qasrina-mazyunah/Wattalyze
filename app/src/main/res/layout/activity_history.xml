@@ -5,25 +5,102 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/light_pink">
+    android:padding="16dp"
+    android:background="@color/white">
 
+    <ImageView
+        android:id="@+id/imageViewLogo"
+        android:layout_width="180dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center"
+        android:src="@drawable/wattalyze_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="Wattalyze logo"/>
+
+    <!-- Header: Back | Title | Add Bill -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp"
+        android:layout_marginTop="16dp">
+
+        <Button
+            android:id="@+id/buttonBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="⬅️"
+            android:textSize="12sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/deep_plum"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="BILL HISTORY"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="@color/deep_plum"
+            android:padding="4dp"/>
+
+        <Button
+            android:id="@+id/buttonAddBill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="➕"
+            android:textSize="12sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/deep_plum"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"/>
+    </LinearLayout>
+
+    <!-- Helpful Notice -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Electricity Bill History"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="16dp"
-        android:textColor="@color/deep_plum"/>
+        android:text="Tap the + icon at the top right to add a new bill record. Select an existing record to view its details, edit or delete it."
+        android:textSize="14sp"
+        android:textColor="@color/deep_plum"
+        android:background="@color/light_pink"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp"/>
 
-    <ListView
-        android:id="@+id/listViewHistory"
+    <!-- History Card -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/light_purple"
-        android:divider="@color/purple"
-        android:dividerHeight="1dp"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@drawable/card_border"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SAVED BILL RECORDS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/deep_plum"
+            android:padding="8dp"/>
+
+        <ListView
+            android:id="@+id/listViewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:divider="#BDBDBD"
+            android:dividerHeight="1dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:clipToPadding="false"/>
+    </LinearLayout>
 
 </LinearLayout>

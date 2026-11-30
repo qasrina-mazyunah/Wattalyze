@@ -1,112 +1,194 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/light_pink">
+    android:fillViewport="true"
+    android:background="@color/white">
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="About Me and Wattalyze"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="12dp"
-        android:textColor="@color/deep_plum" />
-
-    <ImageView
-        android:id="@+id/imageViewStudent"
-        android:layout_width="130dp"
-        android:layout_height="130dp"
-        android:layout_gravity="center"
-        android:src="@drawable/student_photo"
-        android:scaleType="centerCrop"
-        android:contentDescription="Student picture" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Student Information"
-        android:textSize="20sp"
-        android:textStyle="bold"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
         android:paddingTop="16dp"
-        android:textColor="@color/deep_plum" />
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
 
-    <TextView
-        android:id="@+id/textViewStudentInfo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Name: Qasrina Mazyunah Binti Mohamad Zaki\nStudent ID: 2024421522\nCourse: CDCS251 - Bachelor of Computer Science (Hons.) Netcentric Computing"
-        android:textSize="16sp"
-        android:paddingTop="8dp"
-        android:textColor="@color/deep_plum" />
+        <!-- Wattalyze Logo -->
+        <ImageView
+            android:id="@+id/imageViewLogo"
+            android:layout_width="180dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:contentDescription="Wattalyze logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/wattalyze_logo" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="About the Application"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:paddingTop="16dp"
-        android:textColor="@color/deep_plum" />
+        <!-- Page Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="12dp"
+            android:paddingBottom="20dp"
+            android:text="ABOUT ME AND WATTALYZE"
+            android:textColor="@color/deep_plum"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Wattalyze is an electricity bill calculator that estimates monthly electricity charges based on electricity usage and rebate percentage. It also stores previous bill calculations for future reference."
-        android:textSize="16sp"
-        android:paddingTop="8dp"
-        android:textColor="@color/deep_plum" />
+        <!-- Student Information Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:background="@drawable/card_border"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="How to Use Wattalyze"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:paddingTop="16dp"
-        android:textColor="@color/deep_plum" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="16dp"
+                android:text="STUDENT INFORMATION"
+                android:textColor="@color/deep_plum"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="1. Enter the billing month.\n2. Enter electricity usage between 1 and 1000 kWh.\n3. Select a rebate percentage from 0% to 5% using the slider.\n4. Tap CALCULATE to view the total charges and final cost.\n5. Tap VIEW BILL HISTORY to view saved calculations.\n6. Select a record to view its details, edit it or delete it."
-        android:textSize="16sp"
-        android:paddingTop="8dp"
-        android:textColor="@color/deep_plum" />
+            <ImageView
+                android:id="@+id/imageViewStudent"
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:layout_gravity="center"
+                android:contentDescription="Student picture"
+                android:scaleType="centerCrop"
+                android:src="@drawable/student_photo" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Application Website"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:paddingTop="16dp"
-        android:textColor="@color/deep_plum" />
+            <TextView
+                android:id="@+id/textViewStudentInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5dp"
+                android:paddingTop="16dp"
+                android:text="Name: Qasrina Mazyunah Binti Mohamad Zaki&#10;Student ID: 2024421522&#10;Course: CDCS251 - Bachelor of Computer Science (Hons.) Netcentric Computing"
+                android:textColor="@color/deep_plum"
+                android:textSize="15sp" />
 
-    <TextView
-        android:id="@+id/textViewWebsite"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="https://github.com/qasrina-mazyunah/Wattalyze"
-        android:textSize="16sp"
-        android:textColor="@color/deep_plum"
-        android:paddingTop="8dp"
-        android:autoLink="web"
-        android:linksClickable="true"
-        android:textColorLink="@color/deep_plum"/>
+        </LinearLayout>
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="© 2026 Wattalyze. All Rights Reserved."
-        android:textSize="14sp"
-        android:gravity="center"
-        android:paddingTop="20dp"
-        android:textColor="@color/deep_plum" />
+        <!-- About Application Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_border"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-</LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ABOUT THE APPLICATION"
+                android:textColor="@color/deep_plum"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5dp"
+                android:paddingTop="10dp"
+                android:text="Wattalyze is an electricity bill calculator that estimates monthly electricity charges based on electricity usage and rebate percentage. It also stores previous bill calculations for future reference."
+                android:textColor="@color/deep_plum"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+
+        <!-- How to Use Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_border"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="HOW TO USE WATTALYZE"
+                android:textColor="@color/deep_plum"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5dp"
+                android:paddingTop="10dp"
+                android:text="1. Enter the billing month.&#10;2. Enter electricity usage between 1 and 1000 kWh.&#10;3. Select a rebate percentage from 0% to 5% using the slider.&#10;4. Tap CALCULATE to view the total charges and final cost.&#10;5. Tap SAVE TO HISTORY to save the calculation.&#10;6. Select a record to view its details, edit it or delete it."
+                android:textColor="@color/deep_plum"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+
+        <!-- GitHub Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_border"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="APPLICATION WEBSITE"
+                android:textColor="@color/deep_plum"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textViewWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoLink="web"
+                android:linksClickable="true"
+                android:paddingTop="10dp"
+                android:text="https://github.com/qasrina-mazyunah/Wattalyze"
+                android:textColor="@color/deep_plum"
+                android:textColorLink="@color/deep_plum"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/buttonOpenGithub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/deep_plum"
+                android:padding="12dp"
+                android:text="OPEN GITHUB REPOSITORY"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Copyright -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="24dp"
+            android:paddingBottom="12dp"
+            android:text="© 2026 Wattalyze. All Rights Reserved."
+            android:textColor="@color/deep_plum"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</ScrollView>

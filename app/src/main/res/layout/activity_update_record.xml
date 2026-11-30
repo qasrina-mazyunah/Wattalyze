@@ -5,82 +5,142 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/light_pink">
+    android:padding="16dp"
+    android:background="@color/white">
 
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="20dp">
+
+        <Button
+            android:id="@+id/buttonBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="⬅️"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/deep_plum"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="EDIT BILL RECORD"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="@color/deep_plum"/>
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="1dp"/>
+    </LinearLayout>
+
+    <!-- Helpful Notice -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Edit Bill Record"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="16dp"
-        android:textColor="@color/deep_plum"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Month:"
-        android:textColor="@color/deep_plum"/>
-
-    <EditText
-        android:id="@+id/editTextMonth"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enter month"
-        android:inputType="textCapWords"
+        android:text="Update the information below to modify your existing electricity bill record."
+        android:textSize="14sp"
         android:textColor="@color/deep_plum"
-        android:textColorHint="@color/purple"/>
+        android:background="@color/light_pink"
+        android:padding="12dp"
+        android:layout_marginBottom="18dp"/>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Electricity Usage (kWh):"
-        android:textColor="@color/deep_plum"/>
-
-    <EditText
-        android:id="@+id/editTextUnits"
+    <!-- Edit Information Card -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter units (1 - 1000)"
-        android:inputType="number"
-        android:maxLength="4"
-        android:textColor="@color/deep_plum"
-        android:textColorHint="@color/purple"/>
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:orientation="vertical"
+        android:background="@drawable/card_border"
+        android:padding="18dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Rebate (%):"
-        android:textColor="@color/deep_plum"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BILL INFORMATION"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/deep_plum"
+            android:paddingBottom="16dp"/>
 
-    <EditText
-        android:id="@+id/editTextRebate"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enter rebate (0 - 5)"
-        android:inputType="number"
-        android:maxLength="1"
-        android:textColor="@color/deep_plum"
-        android:textColorHint="@color/purple"/>
+        <!-- Month -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Month"
+            android:textStyle="bold"
+            android:textColor="@color/deep_plum"/>
 
+        <EditText
+            android:id="@+id/editTextMonth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter month"
+            android:inputType="textCapWords"
+            android:textColor="@color/deep_plum"
+            android:textColorHint="@color/purple"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Electricity Usage -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Electricity Usage (kWh)"
+            android:textStyle="bold"
+            android:textColor="@color/deep_plum"/>
+
+        <EditText
+            android:id="@+id/editTextUnits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter units (1 - 1000)"
+            android:inputType="number"
+            android:maxLength="4"
+            android:textColor="@color/deep_plum"
+            android:textColorHint="@color/purple"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Rebate -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rebate (%)"
+            android:textStyle="bold"
+            android:textColor="@color/deep_plum"/>
+
+        <EditText
+            android:id="@+id/editTextRebate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter rebate (0 - 5)"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="@color/deep_plum"
+            android:textColorHint="@color/purple"/>
+
+    </LinearLayout>
+
+    <!-- Update Button -->
     <Button
         android:id="@+id/buttonUpdate"
-        android:layout_width="280dp"
-        android:layout_gravity="center"
+        android:layout_width="260dp"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="24dp"
         android:text="UPDATE RECORD"
-        android:backgroundTint="@color/purple"
-        android:textColor="@color/white"/>
-
-    <Button
-        android:id="@+id/buttonBack"
-        android:layout_width="280dp"
-        android:layout_gravity="center"
-        android:layout_height="wrap_content"
-        android:text="BACK"
-        android:backgroundTint="@color/pink"
-        android:textColor="@color/white"/>
+        android:textStyle="bold"
+        android:backgroundTint="@color/deep_plum"
+        android:textColor="@color/white"
+        android:padding="12dp"/>
 
 </LinearLayout>
